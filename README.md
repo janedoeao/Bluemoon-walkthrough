@@ -1,5 +1,38 @@
 # Penetration Testing Assessment Report: BlueMoon
+---
 
+## Table of Contents
+
+- [1. Executive Summary](#1-executive-summary)
+- [2. Engagement Scope and Environment](#2-engagement-scope-and-environment)
+- [3. Assessment Methodology](#3-assessment-methodology)
+- [4. Phase 1: Reconnaissance](#4-phase-1-reconnaissance)
+  - [4.1 Local Network Configuration Verification](#41-local-network-configuration-verification)
+  - [4.2 Network Host Discovery](#42-network-host-discovery)
+  - [4.3 Full TCP Port and Service Version Enumeration](#43-full-tcp-port-and-service-version-enumeration)
+- [5. Phase 2: Scanning and Enumeration](#5-phase-2-scanning-and-enumeration)
+  - [5.1 Manual Web Application Inspection](#51-manual-web-application-inspection)
+  - [5.2 Web Directory Enumeration](#52-web-directory-enumeration)
+  - [5.3 Inspection of Hidden Web Content](#53-inspection-of-hidden-web-content)
+  - [5.4 Decoding the Embedded QR Artifact](#54-decoding-the-embedded-qr-artifact)
+- [6. Phase 3: Initial Access](#6-phase-3-initial-access)
+  - [6.1 FTP Authentication and Directory Listing](#61-ftp-authentication-and-directory-listing)
+  - [6.2 Retrieving and Analyzing FTP Artifacts](#62-retrieving-and-analyzing-ftp-artifacts)
+  - [6.3 SSH Credential Verification](#63-ssh-credential-verification)
+  - [6.4 Initial Foothold and User Flag 1](#64-initial-foothold-and-user-flag-1)
+- [7. Phase 4: Horizontal Privilege Escalation (robin to jerry)](#7-phase-4-horizontal-privilege-escalation-robin-to-jerry)
+  - [7.1 Enumerating sudo Privileges](#71-enumerating-sudo-privileges)
+  - [7.2 Source Code Review of feedback.sh](#72-source-code-review-of-feedbacksh)
+  - [7.3 Exploiting feedback.sh and User Flag 2](#73-exploiting-feedbacksh-and-user-flag-2)
+  - [7.4 Upgrading to an Interactive PTY Shell](#74-upgrading-to-an-interactive-pty-shell)
+- [8. Phase 5: Vertical Privilege Escalation (jerry to root)](#8-phase-5-vertical-privilege-escalation-jerry-to-root)
+  - [8.1 Enumerating Group Memberships and Docker Environment](#81-enumerating-group-memberships-and-docker-environment)
+  - [8.2 Privilege Escalation to root via Host Filesystem Mount](#82-privilege-escalation-to-root-via-host-filesystem-mount)
+  - [8.3 Host Verification and Root Flag Capture](#83-host-verification-and-root-flag-capture)
+- [9. Flag and Attack Path Summary](#9-flag-and-attack-path-summary)
+- [10. Findings and Remediation Recommendations](#10-findings-and-remediation-recommendations)
+- [11. Disclaimer](#11-disclaimer)
+  
 ---
 
 ## 1. Executive Summary
